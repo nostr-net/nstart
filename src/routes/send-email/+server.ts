@@ -128,6 +128,19 @@ Remember to save the chosen password in a safe place!
 
 Welcome to Nostr :)
 
+More from nostr.net:
+nostr.net — primary Nostr directory & resources hub
+https://nostr.net
+
+my.nostr.net — Nostr Profile Manager
+https://my.nostr.net
+
+relay.nostr.net — Nostr relay (strfry)
+https://relay.nostr.net
+
+agorism.space — Nostr marketplace
+https://agorism.space
+
 PS: This email address does not accept replies, to request support please tag https://njump.me/dtonon.com or https://njump.me/fiatjaf.com on Nostr
 `
 		});
