@@ -100,6 +100,68 @@
 					>discover them all</a
 				>!
 			</p>
+
+			<section class="mt-10 sm:w-[80%]" aria-labelledby="more-from-nostr-net">
+				<div class="border-accent border-l-[0.9rem] pl-4">
+					<h2
+						id="more-from-nostr-net"
+						class="text-[1.75rem] leading-[1.1em] font-bold text-black sm:text-[2.25rem] dark:text-white"
+					>
+						More from nostr.net
+					</h2>
+					<p class="mt-2 text-neutral-700 dark:text-neutral-200">
+						Keep exploring with the nostr.net directory and a few of our other Nostr services.
+					</p>
+				</div>
+				<div class="mt-6 grid gap-3 sm:grid-cols-3">
+					<a
+						href="https://nostr.net"
+						target="_blank"
+						class="border-accent flex flex-col rounded-lg border-2 bg-white p-4 hover:bg-neutral-200 sm:col-span-3 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+					>
+						<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+							<span class="text-xl font-bold text-black dark:text-white">nostr.net</span>
+							<span class="text-accent text-sm">Primary directory</span>
+						</div>
+						<div class="mt-1 text-neutral-700 dark:text-neutral-200">
+							Primary Nostr directory &amp; resources hub
+						</div>
+						<div class="text-accent mt-2 text-sm">https://nostr.net</div>
+					</a>
+					<a
+						href="https://my.nostr.net"
+						target="_blank"
+						class="flex flex-col rounded-lg p-4 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+					>
+						<div class="font-bold text-black dark:text-white">my.nostr.net</div>
+						<div class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+							Nostr Profile Manager
+						</div>
+						<div class="text-accent mt-2 text-sm">https://my.nostr.net</div>
+					</a>
+					<a
+						href="https://relay.nostr.net"
+						target="_blank"
+						class="flex flex-col rounded-lg p-4 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+					>
+						<div class="font-bold text-black dark:text-white">relay.nostr.net</div>
+						<div class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+							Nostr relay (strfry)
+						</div>
+						<div class="text-accent mt-2 text-sm">https://relay.nostr.net</div>
+					</a>
+					<a
+						href="https://agorism.space"
+						target="_blank"
+						class="flex flex-col rounded-lg p-4 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+					>
+						<div class="font-bold text-black dark:text-white">agorism.space</div>
+						<div class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">Nostr marketplace</div>
+						<div class="text-accent mt-2 text-sm">https://agorism.space</div>
+					</a>
+				</div>
+			</section>
+
 			<p class="mt-6 sm:w-[80%]">
 				This is your web profile, you can share it anywhere and with anyone:<br />
 				<a href="https://nostr.at/{$npub}" target="_blank" class="break-all underline"
