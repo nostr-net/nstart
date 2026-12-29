@@ -11,7 +11,7 @@
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"test": "node --test --experimental-strip-types test/*.test.ts",
+		"test": "node --test --experimental-strip-types test/*.test.ts && vitest run",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"start": "node server.js"
@@ -22,12 +22,14 @@
 		"@sveltejs/kit": "^3.1.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.3",
+		"@testing-library/svelte": "^5.4.2",
 		"@types/eslint": "^9.6.0",
 		"@types/node": "^24.19.2",
 		"eslint": "^9.39.5",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.23.1",
 		"globals": "^17.13.0",
+		"jsdom": "^31.3.0",
 		"prettier": "^3.9.10",
 		"prettier-plugin-svelte": "^4.1.1",
 		"prettier-plugin-tailwindcss": "^0.8.1",
@@ -36,7 +38,8 @@
 		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.71.2",
-		"vite": "^8.3.4"
+		"vite": "^8.3.4",
+		"vitest": "^5.1.2"
 	},
 	"type": "module",
 	"imports": {

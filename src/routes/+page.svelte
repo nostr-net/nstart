@@ -18,27 +18,9 @@
 	import { validateCallingAppParams } from '#lib/callingApp';
 	import { getContext } from 'svelte';
 	import { theme } from '#lib/store';
-	import { SITE_NAME, SITE_URL } from '#lib/seo';
+	import SeoHead from '#lib/SeoHead.svelte';
 
 	const isModal = getContext('isModal');
-
-	const pageTitle = 'Nostr — Get Started: Create Your Free Nostr Account';
-	const pageDescription =
-		"New to Nostr? It's an open, decentralized social network that no company controls. Create your free Nostr account, back up your keys and log in to any Nostr app.";
-	const ogImage = `${SITE_URL}/images/relay.png`;
-	const jsonLd = {
-		'@context': 'https://schema.org',
-		'@type': 'WebPage',
-		name: pageTitle,
-		description: pageDescription,
-		url: `${SITE_URL}/`,
-		inLanguage: 'en',
-		isPartOf: {
-			'@type': 'WebSite',
-			name: SITE_NAME,
-			url: SITE_URL
-		}
-	};
 
 	onMount(() => {
 		const params = new URLSearchParams(window.location.search);
@@ -110,28 +92,7 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{pageTitle}</title>
-	<meta name="description" content={pageDescription} />
-	<link rel="canonical" href="{SITE_URL}/" />
-	<meta property="og:type" content="website" />
-	<meta property="og:site_name" content={SITE_NAME} />
-	<meta property="og:url" content="{SITE_URL}/" />
-	<meta property="og:title" content={pageTitle} />
-	<meta property="og:description" content={pageDescription} />
-	<meta property="og:image" content={ogImage} />
-	<meta
-		property="og:image:alt"
-		content="Illustration of Nostr relays transmitting signed notes between users"
-	/>
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={pageTitle} />
-	<meta name="twitter:description" content={pageDescription} />
-	<meta name="twitter:image" content={ogImage} />
-	<!-- eslint-disable-next-line svelte/no-at-html-tags -- safe: content is JSON.stringify'd with `<` escaped as \u003c -->
-	{@html `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\u003c')}</` +
-		`script>`}
-</svelte:head>
+<SeoHead includeJsonLd />
 
 <div class="dark:bg-neutral-800">
 	<div
@@ -142,7 +103,7 @@
 			<div class="flex min-h-screen items-center justify-center">
 				<div class="mx-auto py-8 sm:pt-0">
 					<!-- content-->
-					<div class="px-8 sm:flex sm:flex-row-reverse sm:items-center sm:p-0">
+					<div class="px-8 pr-16 sm:flex sm:flex-row-reverse sm:items-center sm:p-0">
 						<div
 							class="animate-fade2down flex justify-center sm:relative sm:h-screen sm:basis-[45vw] sm:overflow-hidden"
 						>
@@ -212,11 +173,7 @@
 									class="bg-accent inline-flex items-center rounded px-10 py-4 text-[1.8rem] text-white"
 									href="/yourself"
 								>
-									Let's Start <img
-										src="/icons/arrow-right.svg"
-										alt="Icon"
-										class="mr-2 ml-4 h-7 w-7"
-									/>
+									Let's Start <img src="/icons/arrow-right.svg" alt="" class="mr-2 ml-4 h-7 w-7" />
 								</a>
 							</div>
 
@@ -262,8 +219,9 @@
 						style="animation-delay: 1.2s;"
 					>
 						The source code for this service is <a
-							href="https://github.com/dtonon/nstart"
+							href="https://github.com/nostr-net/nstart"
 							target="_blank"
+							rel="noopener noreferrer"
 							class="underline">free and open</a
 						>
 					</div>

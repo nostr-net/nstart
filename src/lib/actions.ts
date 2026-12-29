@@ -10,7 +10,7 @@ export async function sendEmail(
 	npub: string,
 	ncryptsec: string,
 	email: string
-) {
+): Promise<boolean> {
 	// Restart mining if it has already been used
 	if (mining === undefined) {
 		mineEmail(sk, pk);
@@ -39,10 +39,13 @@ export async function sendEmail(
 		if (!response.ok) {
 			throw result.error;
 		}
+		resetMining();
+		return true;
 	} catch (err) {
 		console.log('failed to send email', err);
+		resetMining();
+		return false;
 	}
-	resetMining();
 }
 
 export async function publishRelayList(sk: Uint8Array, pk: string) {

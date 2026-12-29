@@ -5,8 +5,12 @@
 
 @theme {
 	/* keep Tailwind v3's default font stacks (v4.3 changed --font-sans) */
-	--font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+	--font-sans:
+		ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+		'Noto Color Emoji';
+	--font-mono:
+		ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+		monospace;
 
 	/* custom font sizes (overriding the defaults, as in the previous tailwind.config.js) */
 	--text-sm: 16px;
@@ -58,6 +62,11 @@
 		border-color: rgb(163 163 163);
 	}
 
+	/* Keep accent text readable on dark backgrounds without changing button fills */
+	.dark .text-accent {
+		color: #ff8fb3;
+	}
+
 	/* Dark mode background gradient */
 	.dark .gradient {
 		background:
@@ -75,5 +84,28 @@
 	button:not(:disabled),
 	[role='button']:not(:disabled) {
 		cursor: pointer;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border-width: 0;
+	}
+
+	.focus\:not-sr-only:focus {
+		position: absolute;
+		width: auto;
+		height: auto;
+		padding: 0.5rem 0.75rem;
+		margin: 0;
+		overflow: visible;
+		clip: auto;
+		white-space: normal;
 	}
 }

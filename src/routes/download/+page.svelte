@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import * as nip19 from '@nostr/tools/nip19';
 
 	import { goto } from '$app/navigation';
 	import { accent, sk, npub, ncryptsec, backupDownloaded, name, password } from '#lib/store';
@@ -10,6 +9,8 @@
 	import CheckboxWithLabel from '#lib/CheckboxWithLabel.svelte';
 	import ContinueButton from '#lib/ContinueButton.svelte';
 	import DoneIcon from '#lib/DoneIcon.svelte';
+	import SeoHead from '#lib/SeoHead.svelte';
+	import { backupFileContents, encodeNsec, previewSecretKey } from '#lib/keys';
 
 	let backupInitialized = false;
 	let backupDone = false;
@@ -29,8 +30,8 @@
 	});
 
 	function downloadBackup() {
-		backupPrivKey = $ncryptsec || nip19.nsecEncode($sk);
-		const blob = new Blob([$npub + '\n\n' + backupPrivKey], {
+		backupPrivKey = $ncryptsec || encodeNsec($sk);
+		const blob = new Blob([backupFileContents($npub, backupPrivKey)], {
 			type: 'text/plain'
 		});
 		const link = document.createElement('a');
@@ -47,17 +48,14 @@
 		$backupDownloaded = true;
 		goto('/email');
 	}
-
-	function previewDownloadKey(str: string): string {
-		let startCount = 10;
-		if (str.startsWith('ncryptsec1')) {
-			startCount = 15;
-		}
-		const firstPart = str.slice(0, startCount);
-		const lastPart = str.slice(-8);
-		return `${firstPart} ... ${lastPart}`;
-	}
 </script>
+
+<SeoHead
+	title="Back up your keys — start.nostr.net"
+	description="Download your Nostr nsec or encrypted ncryptsec and store it somewhere safe."
+	path="/download"
+	index={false}
+/>
 
 <TwoColumnLayout>
 	<div slot="intro">
@@ -113,17 +111,19 @@
 			{#if !backupInitialized}
 				{#if !encrypt}
 					<button
+						type="button"
 						on:click={downloadBackup}
 						class="bg-accent inline-flex w-full items-center justify-center rounded px-8 py-3 text-[1.3rem] text-white"
 					>
 						Save my nsec <img
 							src="/icons/arrow-right.svg"
-							alt="continue"
+							alt=""
 							class="mr-2 ml-4 h-5 w-5 rotate-90"
 						/>
 					</button>
 
 					<button
+						type="button"
 						on:click={() => {
 							encrypt = true;
 						}}
@@ -133,35 +133,40 @@
 				{/if}
 
 				{#if encrypt}
-					<!-- svelte-ignore a11y-autofocus -->
+					<label for="backup-password" class="sr-only">Password for encrypted backup</label>
+					<!-- svelte-ignore a11y_autofocus -->
 					<input
+						id="backup-password"
 						type="text"
 						bind:value={$password}
 						placeholder="Pick a password"
 						required
+						autocomplete="new-password"
 						autofocus={!$isMobile}
 						autocapitalize="off"
 						class="input-hover-enabled w-full rounded border-2 border-neutral-300 bg-white px-4 py-2 text-xl text-black focus:border-neutral-700 focus:outline-none dark:border-neutral-600 dark:bg-neutral-800 dark:text-white dark:focus:border-neutral-400"
 					/>
 					<button
-						class="bg-accent mt-6 inline-flex w-full items-center justify-center rounded px-8 py-3 text-[1.3rem] text-white"
+						type="button"
+						class="bg-accent mt-6 inline-flex w-full items-center justify-center rounded px-8 py-3 text-[1.3rem] text-white disabled:cursor-not-allowed disabled:bg-neutral-400"
 						disabled={$ncryptsec === ''}
 						on:click={downloadBackup}
 					>
 						Save my ncryptsec <img
 							src="/icons/arrow-right.svg"
-							alt="continue"
+							alt=""
 							class="mr-2 ml-4 h-5 w-5 rotate-90"
 						/>
 					</button>
 
 					<button
+						type="button"
 						on:click={() => {
 							encrypt = false;
 							$password = '';
 						}}
 						class="mt-2 text-center text-sm text-neutral-400 hover:underline dark:text-neutral-500"
-						>Nevermind, I want do download the plain nsec</button
+						>Nevermind, I want to download the plain nsec</button
 					>
 				{/if}
 				<div class="mt-8 text-neutral-600 dark:text-neutral-300">
@@ -178,7 +183,7 @@
 					<div
 						class="my-4 rounded bg-yellow-100 px-6 py-4 dark:bg-yellow-500 dark:text-neutral-950"
 					>
-						{previewDownloadKey(backupPrivKey)}
+						{previewSecretKey(backupPrivKey)}
 					</div>
 					{#if encrypt}
 						Finally, copy the file in another safe place as additional backup and separately save
@@ -197,6 +202,7 @@
 					</CheckboxWithLabel>
 				</div>
 				<button
+					type="button"
 					on:click={() => {
 						backupInitialized = false;
 						backupDone = false;

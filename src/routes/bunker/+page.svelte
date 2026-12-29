@@ -23,10 +23,12 @@
 	import { isWasmSupported } from '#lib/wasm';
 	import ContinueButton from '#lib/ContinueButton.svelte';
 	import DoneIcon from '#lib/DoneIcon.svelte';
+	import SeoHead from '#lib/SeoHead.svelte';
 
 	let activateBunker = isWasmSupported();
 	let bunkerActivating = false;
 	let activationProgress = 0;
+	let bunkerError = '';
 	let advanceSignersSelection = false;
 	let selectedSigners = new Set(signers.map((s) => s.pubkey));
 	const defaultThreshold = 2;
@@ -83,6 +85,7 @@
 
 	async function activate(event: Event) {
 		event.preventDefault();
+		bunkerError = '';
 		bunkerActivating = true;
 
 		let intv = setInterval(() => {
@@ -113,6 +116,9 @@
 		} catch (err) {
 			console.error(err);
 			bunkerActivating = false;
+			activationProgress = 0;
+			bunkerError =
+				'The bunker could not be activated. You can try again, or continue without a bunker.';
 		}
 
 		clearInterval(intv);
@@ -144,18 +150,25 @@
 	}
 </script>
 
+<SeoHead
+	title="Multi-signer bunker — start.nostr.net"
+	description="Optionally split your Nostr key across remote signers and get a bunker login URL."
+	path="/bunker"
+	index={false}
+/>
+
 <TwoColumnLayout>
 	<div slot="intro">
 		<div class="w-full sm:mr-10 sm:max-w-[350px]">
-			<div class="mb-8 border-l-[0.9rem] border-accent pl-4 sm:-ml-8">
+			<div class="border-accent mb-8 border-l-[0.9rem] pl-4 sm:-ml-8">
 				<h1 class="font-bold">
 					<div
-						class="text-[3rem] leading-[1em] text-neutral-500 dark:text-neutral-400 sm:text-[3rem]"
+						class="text-[3rem] leading-[1em] text-neutral-500 sm:text-[3rem] dark:text-neutral-400"
 					>
 						MULTI SIGNER
 					</div>
 					<div
-						class="break-words text-[3.5rem] leading-[1em] text-black dark:text-white sm:h-auto sm:text-[3.5rem]"
+						class="text-[3.5rem] leading-[1em] break-words text-black sm:h-auto sm:text-[3.5rem] dark:text-white"
 						id="tw"
 					>
 						BUNKER
@@ -163,12 +176,15 @@
 				</h1>
 			</div>
 
-			<div class="leading-5 text-neutral-700 dark:text-neutral-300 sm:w-[90%]">
+			<div class="leading-5 text-neutral-700 sm:w-[90%] dark:text-neutral-300">
 				<p class="">
 					Now you have the possibility to split your <em class="italic">nsec</em> using a technique
 					called
-					<a href="https://www.youtube.com/watch?v=ReN0kMzDFro" target="_blank">FROST</a> and distribute
-					each shard to an independent trusted remote signer.
+					<a
+						href="https://www.youtube.com/watch?v=ReN0kMzDFro"
+						target="_blank"
+						rel="noopener noreferrer">FROST</a
+					> and distribute each shard to an independent trusted remote signer.
 				</p>
 				<p class="mt-6">
 					This will give you a <em class="italic">bunker</em> code that you can use to login in many
@@ -216,7 +232,7 @@
 				{/if}
 				{#if advanceSignersSelection}
 					<hr class="mt-6 border-2" />
-					<div class="mt-2">Select the desidered signers:</div>
+					<div class="mt-2">Select the desired signers:</div>
 					<div class="mt-4">
 						<div class="space-y-2">
 							{#each signers as signer}
@@ -237,7 +253,7 @@
 								We'll use a 2-of-2 multi-signature schema using the selected signers
 							{:else}
 								We'll use a <button
-									class="cursor-pointer text-accent underline hover:no-underline"
+									class="text-accent cursor-pointer underline hover:no-underline"
 									on:click={incrementThreshold}>{threshold}</button
 								>-of-{selectedSigners.size} multi-signature schema using the selected signers
 							{/if}
@@ -252,6 +268,7 @@
 				{/if}
 
 				<button
+					type="button"
 					class="text-strongpink mt-4 text-left text-sm underline"
 					on:click={() => toggleAdvancedMode()}
 				>
@@ -264,6 +281,9 @@
 				<div class="mt-6">
 					<LoadingBar progress={activationProgress} />
 				</div>
+			{/if}
+			{#if bunkerError}
+				<p class="mt-4 text-sm text-red-700 dark:text-red-300" role="alert">{bunkerError}</p>
 			{/if}
 		{/if}
 
@@ -281,13 +301,14 @@
 				</div>
 			</div>
 			<button
+				type="button"
 				on:click={downloadBunker}
-				class="mt-4 inline-flex w-full items-center justify-center rounded bg-accent px-8 py-3 text-[1.3rem] text-white"
+				class="bg-accent mt-4 inline-flex w-full items-center justify-center rounded px-8 py-3 text-[1.3rem] text-white"
 			>
 				Save my bunker <img
 					src="/icons/arrow-right.svg"
-					alt="continue"
-					class="ml-4 mr-2 h-5 w-5 rotate-90"
+					alt=""
+					class="mr-2 ml-4 h-5 w-5 rotate-90"
 				/>
 			</button>
 		{/if}

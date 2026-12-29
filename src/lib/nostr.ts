@@ -128,8 +128,8 @@ function pick<A>(options: A[]): A {
 	return sel;
 }
 
-export async function getProfile(code: string) {
-	let publicKey: string;
+export async function getProfile(code: string): Promise<NostrEvent | null> {
+	let publicKey: string | undefined;
 	if (/^(nprofile|npub)/.test(code)) {
 		try {
 			const { type, data } = nip19.decode(code);
@@ -149,6 +149,12 @@ export async function getProfile(code: string) {
 		return null;
 	}
 
+	if (!publicKey) {
+		console.error('Invalid code format');
+		return null;
+	}
+
+	const author = publicKey;
 	const pool = new SimplePool();
 
 	return new Promise((resolve, reject) => {
@@ -157,7 +163,7 @@ export async function getProfile(code: string) {
 			[
 				{
 					kinds: [0],
-					authors: [publicKey],
+					authors: [author],
 					limit: 1
 				}
 			],

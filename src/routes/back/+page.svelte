@@ -18,6 +18,7 @@
 	import { validateCallingAppParams, callingAppHost } from '#lib/callingApp';
 	import BasicLayout from '#lib/BasicLayout.svelte';
 	import { name, npub } from '#lib/store';
+	import SeoHead from '#lib/SeoHead.svelte';
 
 	let loginToken: string;
 	let actionURL: string;
@@ -95,6 +96,13 @@
 	}
 </script>
 
+<SeoHead
+	title="You are ready — start.nostr.net"
+	description="Your Nostr account is ready. Return to the app that started this wizard."
+	path="/back"
+	index={false}
+/>
+
 <BasicLayout>
 	<div slot="content" class="animate-fade1">
 		<!-- Welcome title -->
@@ -123,11 +131,11 @@
 			<div class="mt-8">
 				<button
 					on:click={$callingAppType === 'popup' ? redirectAndClose : redirectBack}
-					type="submit"
+					type="button"
 					class="bg-accent inline-flex items-center rounded px-6 py-4 text-[1.8rem] text-white sm:px-10"
 				>
 					Go back to {$callingAppName}
-					<img src="/icons/arrow-right.svg" alt="Icon" class="mr-2 ml-4 h-7 w-7" />
+					<img src="/icons/arrow-right.svg" alt="" class="mr-2 ml-4 h-7 w-7" />
 				</button>
 			</div>
 			{#if actionHost}
@@ -138,13 +146,18 @@
 			{#if $callingAppType != 'popup'}
 				<p class="mt-8 text-neutral-500 sm:w-[80%] dark:text-neutral-400">
 					{$callingAppName} is only one of the 100+ applications that have already been built on Nostr,
-					<a href="https://nostr.net" target="_blank" class="underline">discover them all</a>!
+					<a href="https://nostr.net" target="_blank" rel="noopener noreferrer" class="underline"
+						>discover them all</a
+					>!
 				</p>
 			{/if}
 			<p class="mt-6 sm:w-[80%]">
 				This is your web profile, you can share it anywhere and with anyone:<br />
-				<a href="https://nostr.at/{$npub}" target="_blank" class="break-all underline"
-					>nostr.at/{$npub}</a
+				<a
+					href="https://nostr.at/{$npub}"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="break-all underline">nostr.at/{$npub}</a
 				>
 			</p>
 		</div>

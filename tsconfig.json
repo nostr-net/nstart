@@ -16,6 +16,6 @@
 	},
 	// keep the check surface the same as before the upgrade: only src/ and
 	// test/, not the build output or the separately-published modal-package
-	"include": ["src", "test", ".svelte-kit/ambient.d.ts"],
-	"exclude": ["src/service-worker", "build", "demo", "modal-package"]
+	"include": ["src", "test", "vitest.config.ts", ".svelte-kit/ambient.d.ts"],
+	"exclude": ["src/service-worker", "build", "demo", "modal-package", "test/component"]
 }

@@ -1,11 +1,11 @@
-<script>
+<script lang="ts">
 	import { onMount } from 'svelte';
 	import QRCodeStyling from 'qr-code-styling';
 
 	export let className = '';
 	export let data = '';
 
-	let qrCodeContainer;
+	let qrCodeContainer: HTMLDivElement | undefined;
 
 	onMount(() => {
 		const qrCode = new QRCodeStyling({
@@ -26,8 +26,15 @@
 			}
 		});
 
-		qrCode.append(qrCodeContainer);
+		if (qrCodeContainer) {
+			qrCode.append(qrCodeContainer);
+		}
 	});
 </script>
 
-<div bind:this={qrCodeContainer} class={className}></div>
+<div
+	bind:this={qrCodeContainer}
+	class={className}
+	role="img"
+	aria-label="QR code for bunker login"
+></div>
