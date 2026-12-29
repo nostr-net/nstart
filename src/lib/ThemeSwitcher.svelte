@@ -36,7 +36,9 @@
 </script>
 
 <button
+	type="button"
 	on:click={toggleTheme}
+	aria-label={$theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
 	class="flex items-center gap-2 rounded-md border border-neutral-300 px-3 py-2 text-sm text-neutral-700 transition-colors hover:bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
 >
 	{#if $theme === 'dark'}

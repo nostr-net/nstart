@@ -1,0 +1,34 @@
+# start.nostr.net
+
+> start.nostr.net is a free browser wizard that creates a Nostr account you own: a cryptographic key pair, a profile, key backup, and a first set of follows. After onboarding it points new users to nostr.net and related nostr.net services.
+
+Base URL: https://start.nostr.net/
+
+start.nostr.net (also called nstart) runs entirely in the browser. It does not ask for an email address or phone number to create the account. The secret key never needs to be sent to a company in order to join Nostr.
+
+## Onboarding flow
+
+1. Open https://start.nostr.net/ and choose Let's Start. The wizard generates a Nostr key pair locally.
+2. Present yourself at /yourself: pick a display name. Picture, bio, and website are optional.
+3. Back up keys at /download: save the nsec, or an encrypted ncryptsec protected by a password you choose. The npub is the public profile code.
+4. Optional email backup at /email: send the encrypted ncryptsec to yourself.
+5. Optional bunker at /bunker: split the key across remote signers and receive a Nostr Connect bunker URL.
+6. Follow people at /follow so the first feed is not empty.
+7. Finish at /finish: open a Nostr app, then continue with nostr.net services.
+
+Apps can also embed the wizard. See the integration notes linked below.
+
+## nostr.net services after onboarding
+
+- nostr.net — primary Nostr directory and resources hub
+- my.nostr.net — Nostr profile manager
+- relay.nostr.net — public strfry relay
+- agorism.space — Nostr marketplace
+
+## Pages
+
+- [Get started](https://start.nostr.net/): Create a free Nostr account
+- [nostr.net](https://nostr.net): Directory of Nostr apps, relays, and tools
+- [my.nostr.net](https://my.nostr.net): Manage a Nostr profile
+- [relay.nostr.net](https://relay.nostr.net): Public Nostr relay
+- [Source](https://github.com/nostr-net/nstart): Wizard source code

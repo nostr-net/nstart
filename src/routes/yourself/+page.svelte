@@ -10,9 +10,11 @@
 	import ContinueButton from '#lib/ContinueButton.svelte';
 	import { mineEmail, publishRelayList, publishProfile } from '#lib/actions';
 	import { isWasmSupported } from '#lib/wasm';
+	import SeoHead from '#lib/SeoHead.svelte';
 
 	let picturePreview: string | null = null;
 	let activationProgress = 0;
+	let formError = '';
 
 	onMount(() => {
 		document.documentElement.style.setProperty('--accent-color', '#' + $accent);
@@ -89,13 +91,15 @@
 			return data;
 		} else {
 			console.error('Upload failed:', response.statusText);
-			alert('Image upload failed. Please try again.');
+			formError = 'Image upload failed. Please try again.';
+			return null;
 		}
 	}
 
 	async function navigateContinue() {
+		formError = '';
 		if (!$name) {
-			alert('Please enter a name, bio and website are optional');
+			formError = 'Please enter a name. Bio and website are optional.';
 			return;
 		}
 
@@ -108,9 +112,19 @@
 
 			try {
 				let data = await uploadImage(file); // Wait for the upload to complete
+				if (!data?.url) {
+					clearInterval(intv);
+					activationProgress = 0;
+					formError = formError || 'Image upload failed. Please try again.';
+					return;
+				}
 				$picture = data.url;
 			} catch (error) {
 				console.error('Error during upload:', error);
+				clearInterval(intv);
+				activationProgress = 0;
+				formError = 'Image upload failed. Please try again.';
+				return;
 			}
 			clearInterval(intv);
 		}
@@ -127,6 +141,13 @@
 		goto('/download');
 	}
 </script>
+
+<SeoHead
+	title="Present yourself — start.nostr.net"
+	description="Choose a Nostr display name. Picture, bio, and website are optional."
+	path="/yourself"
+	index={false}
+/>
 
 <TwoColumnLayout>
 	<div slot="intro">
@@ -170,41 +191,45 @@
 
 	<div slot="interactive">
 		<div class="mb-6 flex items-end justify-end">
-			<button on:click={triggerFileInput} class="text-xl text-neutral-400 dark:text-neutral-500"
-				>Your image</button
+			<button
+				type="button"
+				on:click={triggerFileInput}
+				class="text-xl text-neutral-400 dark:text-neutral-500">Your image</button
 			>
 			<div
 				class="mt-2 -mr-8 ml-2 h-1 w-20 border-t-2 border-neutral-300 dark:border-neutral-600"
 			></div>
 			<button
+				type="button"
 				on:click={triggerFileInput}
+				aria-label="Choose a profile picture"
 				class="input-hover-enabled h-24 w-24 rounded-full border-2 border-neutral-300 bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800"
 			>
-				<!-- svelte-ignore a11y-img-redundant-alt -->
 				{#if picturePreview || $picture}
 					<img
 						src={picturePreview || $picture}
-						alt="Profile Picture"
+						alt=""
 						class="h-full w-full rounded-full object-cover"
 					/>
 				{:else}
-					<img
-						src="/icons/pfp.svg"
-						alt="Default Profile Picture"
-						class="h-full w-full rounded-full object-cover"
-					/>
+					<img src="/icons/pfp.svg" alt="" class="h-full w-full rounded-full object-cover" />
 				{/if}
 			</button>
 		</div>
 		<div>
 			<!-- File input for image upload -->
-			<input type="file" id="image" accept="image/*" on:change={previewImage} class="hidden" />
+			<input
+				type="file"
+				id="image"
+				accept="image/*"
+				on:change={previewImage}
+				class="hidden"
+				aria-label="Profile picture file"
+			/>
 			<div class="mb-1 flex items-end justify-between">
-				{#if $name != ''}<label
-						for="name"
-						class="ml-4 text-xs text-neutral-700 uppercase dark:text-neutral-300"
-						>Your (nick)name</label
-					>{:else}<div></div>{/if}
+				<label for="name" class="ml-4 text-xs text-neutral-700 uppercase dark:text-neutral-300"
+					>Your (nick)name</label
+				>
 				<div class="mr-4 text-right text-xs text-neutral-500 uppercase dark:text-neutral-400">
 					required
 				</div>
@@ -215,15 +240,16 @@
 				type="text"
 				placeholder="Your (nick)name"
 				bind:value={$name}
+				required
+				aria-required="true"
+				aria-invalid={formError && !$name ? 'true' : undefined}
 				autofocus={!isMobile}
 				class="input-hover-enabled mb-4 w-full rounded border-2 border-neutral-300 bg-white px-4 py-2 text-xl text-black focus:border-neutral-700 focus:outline-none dark:border-neutral-600 dark:bg-neutral-800 dark:text-white dark:focus:border-neutral-400"
 			/>
 			<div class="mb-1 flex items-end justify-between">
-				{#if $about != ''}<label
-						for="about"
-						class="ml-4 text-xs text-neutral-700 uppercase dark:text-neutral-300"
-						>Something about you</label
-					>{:else}<div></div>{/if}
+				<label for="about" class="ml-4 text-xs text-neutral-700 uppercase dark:text-neutral-300"
+					>Something about you</label
+				>
 				<div class="mr-4 text-right text-xs text-neutral-400 uppercase dark:text-neutral-600">
 					optional
 				</div>
@@ -235,21 +261,23 @@
 				class="input-hover-enabled mb-4 w-full rounded border-2 border-neutral-300 bg-white px-4 py-2 text-xl text-black focus:border-neutral-700 focus:outline-none dark:border-neutral-600 dark:bg-neutral-800 dark:text-white dark:focus:border-neutral-400"
 			></textarea>
 			<div class="mb-1 flex items-end justify-between">
-				{#if $website != ''}<label
-						for="about"
-						class="ml-4 text-xs text-neutral-700 uppercase dark:text-neutral-300"
-						>Your website</label
-					>{:else}<div></div>{/if}
+				<label for="website" class="ml-4 text-xs text-neutral-700 uppercase dark:text-neutral-300"
+					>Your website</label
+				>
 				<div class="mr-4 text-right text-xs text-neutral-400 uppercase dark:text-neutral-600">
 					optional
 				</div>
 			</div>
 			<input
+				id="website"
 				type="text"
 				placeholder="Your website"
 				bind:value={$website}
 				class="input-hover-enabled w-full rounded border-2 border-neutral-300 bg-white px-4 py-2 text-xl text-black focus:border-neutral-700 focus:outline-none dark:border-neutral-600 dark:bg-neutral-800 dark:text-white dark:focus:border-neutral-400"
 			/>
+			{#if formError}
+				<p class="mt-4 text-sm text-red-700 dark:text-red-300" role="alert">{formError}</p>
+			{/if}
 			{#if activationProgress > 0}
 				<div class="mt-6">
 					<LoadingBar progress={activationProgress} />

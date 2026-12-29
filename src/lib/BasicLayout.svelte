@@ -5,7 +5,7 @@
 	>
 		<div class="">
 			<div class="flex min-h-screen items-center justify-center">
-				<div class="mx-auto p-8 sm:w-[860px]">
+				<div class="mx-auto p-8 pr-16 sm:w-[860px] sm:pr-8">
 					<slot name="content" />
 				</div>
 			</div>

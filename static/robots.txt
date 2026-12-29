@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /send-email
+Disallow: /modal.js
 
 Sitemap: https://start.nostr.net/sitemap.xml

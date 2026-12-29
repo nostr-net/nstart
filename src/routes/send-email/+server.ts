@@ -4,6 +4,7 @@ import type { Transporter } from 'nodemailer';
 import { getPow } from '@nostr/tools/nip13';
 import { verifyEvent, type NostrEvent } from '@nostr/tools/pure';
 import { isValidEmail, isValidNcryptsec, npubMatchesPubkey } from '#lib/validate';
+import { formatNostrNetServicesEmail } from '#lib/nostrNetServices';
 import { json } from '@sveltejs/kit';
 
 // read SMTP settings from the runtime environment (adapter-node), never inlined into the build
@@ -128,18 +129,7 @@ Remember to save the chosen password in a safe place!
 
 Welcome to Nostr :)
 
-More from nostr.net:
-nostr.net — primary Nostr directory & resources hub
-https://nostr.net
-
-my.nostr.net — Nostr Profile Manager
-https://my.nostr.net
-
-relay.nostr.net — Nostr relay (strfry)
-https://relay.nostr.net
-
-agorism.space — Nostr marketplace
-https://agorism.space
+${formatNostrNetServicesEmail()}
 
 PS: This email address does not accept replies, to request support please tag https://njump.me/dtonon.com or https://njump.me/fiatjaf.com on Nostr
 `

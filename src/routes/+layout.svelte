@@ -37,8 +37,8 @@
 			const configuredTheme = event.data.configuredTheme;
 
 			if (configuredTheme === 'system') {
-				$theme = systemTheme;
-			} else {
+				$theme = systemTheme || 'light';
+			} else if (configuredTheme === 'light' || configuredTheme === 'dark') {
 				$theme = configuredTheme;
 			}
 		}
@@ -80,10 +80,19 @@
 	$: updateTheme($theme);
 </script>
 
+<a
+	href="#main"
+	class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-black"
+>
+	Skip to content
+</a>
+
 {#if !isModal}
 	<div class="fixed top-4 right-4 z-50">
 		<ThemeSwitcher />
 	</div>
 {/if}
 
-<slot />
+<div id="main" class="pt-14 sm:pt-0">
+	<slot />
+</div>
